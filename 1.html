@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1e5fa8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SRU Goč Merkur" />
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjMwIj4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0ic2hpZWxkQ2xpcCI+CiAgICAgIDxwYXRoIGQ9Ik0xMDAgOCBMMTg4IDM4IEwxNzQgMTM4IFExNjIgMTk1IDEwMCAyMjIgUTM4IDE5NSAyNiAxMzggTDEyIDM4IFoiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNzaGllbGRDbGlwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHJlY3QgeD0iMzQiIHk9IjAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxyZWN0IHg9Ijg2IiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjMwIiBmaWxsPSIjOGVjOWViIi8+CiAgICA8cmVjdCB4PSIxNDAiIHk9IjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTAsMjEwIDE5NSw5NSAyMTAsMTM1IDMwLDIzNSIgZmlsbD0iIzhlYzllYiIvPgogICAgPHBhdGggZD0iTS0xMCAxNjUgUTk1IDc1IDIxNSA4MCBMMjE1IDExMiBRMTA1IDEwOCAwIDE5OCBaIiBmaWxsPSIjMWU1ZmE4Ii8+CiAgICA8cGF0aCBkPSJNLTUgMTUyIFE5NSA2MiAyMTUgNjggTDIxNSA4NCBRMTA1IDc4IDUgMTY4IFoiIGZpbGw9IiNmZmZmZmYiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEwMCA4IEwxODggMzggTDE3NCAxMzggUTE2MiAxOTUgMTAwIDIyMiBRMzggMTk1IDI2IDEzOCBMMTIgMzggWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTgyMjJjIiBzdHJva2Utd2lkdGg9IjciLz4KICA8dGV4dCB4PSI0MiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIiBmb250LXNpemU9IjIyIiBmaWxsPSIjYjUyNDJhIj7QodCg0KM8L3RleHQ+CiAgPHRleHQgeD0iMTAyIiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxMDIgMTM2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiNiNTI0MmEiPtCT0J7Qpy3QnNCV0KDQmtCj0KA8L3RleHQ+CiAgPHRleHQgeD0iMTM0IiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxMzQgMTk2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjYjUyNDJhIj4xOTY0PC90ZXh0Pgo8L3N2Zz4=" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjMwIj4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0ic2hpZWxkQ2xpcCI+CiAgICAgIDxwYXRoIGQ9Ik0xMDAgOCBMMTg4IDM4IEwxNzQgMTM4IFExNjIgMTk1IDEwMCAyMjIgUTM4IDE5NSAyNiAxMzggTDEyIDM4IFoiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNzaGllbGRDbGlwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHJlY3QgeD0iMzQiIHk9IjAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxyZWN0IHg9Ijg2IiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjMwIiBmaWxsPSIjOGVjOWViIi8+CiAgICA8cmVjdCB4PSIxNDAiIHk9IjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTAsMjEwIDE5NSw5NSAyMTAsMTM1IDMwLDIzNSIgZmlsbD0iIzhlYzllYiIvPgogICAgPHBhdGggZD0iTS0xMCAxNjUgUTk1IDc1IDIxNSA4MCBMMjE1IDExMiBRMTA1IDEwOCAwIDE5OCBaIiBmaWxsPSIjMWU1ZmE4Ii8+CiAgICA8cGF0aCBkPSJNLTUgMTUyIFE5NSA2MiAyMTUgNjggTDIxNSA4NCBRMTA1IDc4IDUgMTY4IFoiIGZpbGw9IiNmZmZmZmYiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEwMCA4IEwxODggMzggTDE3NCAxMzggUTE2MiAxOTUgMTAwIDIyMiBRMzggMTk1IDI2IDEzOCBMMTIgMzggWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTgyMjJjIiBzdHJva2Utd2lkdGg9IjciLz4KICA8dGV4dCB4PSI0MiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIiBmb250LXNpemU9IjIyIiBmaWxsPSIjYjUyNDJhIj7QodCg0KM8L3RleHQ+CiAgPHRleHQgeD0iMTAyIiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxMDIgMTM2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiNiNTI0MmEiPtCT0J7Qpy3QnNCV0KDQmtCj0KA8L3RleHQ+CiAgPHRleHQgeD0iMTM0IiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxMzQgMTk2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjYjUyNDJhIj4xOTY0PC90ZXh0Pgo8L3N2Zz4=" />
+  <title>SRU Goč Merkur — Evidencija</title>
+  <style>
+    :root {
+      --sky: #8ec9eb;
+      --blue: #1e5fa8;
+      --blue-dark: #143f73;
+      --red: #b5242a;
+      --bg: #f3f8fc;
+      --card: #ffffff;
+      --text: #102336;
+      --muted: #587088;
+      --border: #d5e4f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0px, var(--bg) 160px);
+      min-height: 100vh;
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(20, 63, 115, 0.18);
+      border-top: 6px solid var(--red);
+      text-align: center;
+    }
+    .lock-card img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .lock-card h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      color: var(--blue-dark);
+    }
+    .lock-card p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .field {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 14px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: #e8f2fa;
+      color: var(--blue-dark);
+    }
+    .err {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 4px 16px rgba(20, 63, 115, 0.22);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; opacity: 0.9; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(20, 63, 115, 0.06);
+    }
+    .stat .k { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .stat .v { font-size: 20px; font-weight: 800; color: var(--blue-dark); margin-top: 2px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(20, 63, 115, 0.06);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .toolbar input, .toolbar select {
+      flex: 1 1 170px;
+    }
+    .row-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #fbfdff;
+    }
+    .row-main { display: flex; flex-direction: column; gap: 2px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .status-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-btn { padding: 7px 10px; font-size: 12px; border-radius: 9px; background: #e8f2fa; color: var(--blue-dark); }
+    .status-btn.active-ok { background: var(--ok); color: #fff; }
+    .status-btn.active-warn { background: var(--warn); color: #fff; }
+    .status-btn.active-bad { background: var(--bad); color: #fff; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    nav.bottom-nav button {
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    nav.bottom-nav button.active {
+      color: var(--blue);
+      border-top: 3px solid var(--red);
+      background: #f3f8fc;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- PIN EKRAN -->
+  <section id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjMwIj4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0ic2hpZWxkQ2xpcCI+CiAgICAgIDxwYXRoIGQ9Ik0xMDAgOCBMMTg4IDM4IEwxNzQgMTM4IFExNjIgMTk1IDEwMCAyMjIgUTM4IDE5NSAyNiAxMzggTDEyIDM4IFoiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNzaGllbGRDbGlwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHJlY3QgeD0iMzQiIHk9IjAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxyZWN0IHg9Ijg2IiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjMwIiBmaWxsPSIjOGVjOWViIi8+CiAgICA8cmVjdCB4PSIxNDAiIHk9IjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTAsMjEwIDE5NSw5NSAyMTAsMTM1IDMwLDIzNSIgZmlsbD0iIzhlYzllYiIvPgogICAgPHBhdGggZD0iTS0xMCAxNjUgUTk1IDc1IDIxNSA4MCBMMjE1IDExMiBRMTA1IDEwOCAwIDE5OCBaIiBmaWxsPSIjMWU1ZmE4Ii8+CiAgICA8cGF0aCBkPSJNLTUgMTUyIFE5NSA2MiAyMTUgNjggTDIxNSA4NCBRMTA1IDc4IDUgMTY4IFoiIGZpbGw9IiNmZmZmZmYiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEwMCA4IEwxODggMzggTDE3NCAxMzggUTE2MiAxOTUgMTAwIDIyMiBRMzggMTk1IDI2IDEzOCBMMTIgMzggWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTgyMjJjIiBzdHJva2Utd2lkdGg9IjciLz4KICA8dGV4dCB4PSI0MiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIiBmb250LXNpemU9IjIyIiBmaWxsPSIjYjUyNDJhIj7QodCg0KM8L3RleHQ+CiAgPHRleHQgeD0iMTAyIiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxMDIgMTM2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiNiNTI0MmEiPtCT0J7Qpy3QnNCV0KDQmtCj0KA8L3RleHQ+CiAgPHRleHQgeD0iMTM0IiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxMzQgMTk2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjYjUyNDJhIj4xOTY0PC90ZXh0Pgo8L3N2Zz4=" alt="Grb SRU Goč Merkur" />
+      <h1>SRU Goč Merkur</h1>
+      <p>Interna evidencija • 1 grupa • Članarina 2.000 RSD</p>
+      <div class="field">
+        <label for="userRole">Korisnik</label>
+        <select id="userRole">
+          <option value="Admin">Admin (ti)</option>
+          <option value="Trener 1">Trener 1</option>
+          <option value="Trener 2">Trener 2</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pinInput">PIN kod</label>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Unesi PIN (1964)" />
+      </div>
+      <button class="btn-primary" onclick="unlockApp()">Otključaj aplikaciju</button>
+      <div id="lockErr" class="err"></div>
+    </div>
+  </section>
+
+  <!-- APLIKACIJA -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjMwIj4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0ic2hpZWxkQ2xpcCI+CiAgICAgIDxwYXRoIGQ9Ik0xMDAgOCBMMTg4IDM4IEwxNzQgMTM4IFExNjIgMTk1IDEwMCAyMjIgUTM4IDE5NSAyNiAxMzggTDEyIDM4IFoiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNzaGllbGRDbGlwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHJlY3QgeD0iMzQiIHk9IjAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxyZWN0IHg9Ijg2IiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjMwIiBmaWxsPSIjOGVjOWViIi8+CiAgICA8cmVjdCB4PSIxNDAiIHk9IjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM4ZWM5ZWIiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTAsMjEwIDE5NSw5NSAyMTAsMTM1IDMwLDIzNSIgZmlsbD0iIzhlYzllYiIvPgogICAgPHBhdGggZD0iTS0xMCAxNjUgUTk1IDc1IDIxNSA4MCBMMjE1IDExMiBRMTA1IDEwOCAwIDE5OCBaIiBmaWxsPSIjMWU1ZmE4Ii8+CiAgICA8cGF0aCBkPSJNLTUgMTUyIFE5NSA2MiAyMTUgNjggTDIxNSA4NCBRMTA1IDc4IDUgMTY4IFoiIGZpbGw9IiNmZmZmZmYiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEwMCA4IEwxODggMzggTDE3NCAxMzggUTE2MiAxOTUgMTAwIDIyMiBRMzggMTk1IDI2IDEzOCBMMTIgMzggWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTgyMjJjIiBzdHJva2Utd2lkdGg9IjciLz4KICA8dGV4dCB4PSI0MiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIiBmb250LXNpemU9IjIyIiBmaWxsPSIjYjUyNDJhIj7QodCg0KM8L3RleHQ+CiAgPHRleHQgeD0iMTAyIiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxMDIgMTM2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiNiNTI0MmEiPtCT0J7Qpy3QnNCV0KDQmtCj0KA8L3RleHQ+CiAgPHRleHQgeD0iMTM0IiB5PSIxOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxMzQgMTk2KSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjYjUyNDJhIj4xOTY0PC90ZXh0Pgo8L3N2Zz4=" alt="Grb" />
+        <div>
+          <div class="brand-title">SRU Goč Merkur</div>
+          <div class="brand-sub" id="roleLabel">Uloga: Admin</div>
+        </div>
+      </div>
+      <button class="btn-red" style="padding:7px 11px;font-size:12px;" onclick="lockApp()">Zaključaj</button>
+    </header>
+
+    <main class="container">
+      <div class="stats">
+        <div class="stat"><div class="k">AKTIVNE DECE</div><div class="v" id="statKids">21</div></div>
+        <div class="stat"><div class="k">PRISUTNI (DATUM)</div><div class="v" id="statPresent">0</div></div>
+        <div class="stat"><div class="k">UPLAĆENO (RSD)</div><div class="v" id="statPaid">0</div></div>
+      </div>
+
+      <!-- TAB: DECA -->
+      <section id="tab-deca" class="panel">
+        <div class="toolbar">
+          <input id="searchKids" type="search" placeholder="Pretraži dete (ime ili D01)..." oninput="renderKids()" />
+          <button class="btn-ghost" onclick="addKidPrompt()">+ Dodaj dete</button>
+        </div>
+        <div id="kidsList"></div>
+      </section>
+
+      <!-- TAB: PRISUSTVO -->
+      <section id="tab-prisustvo" class="panel hidden">
+        <div class="toolbar">
+          <input id="attDate" type="date" value="2026-12-24" onchange="renderAttendance()" />
+          <button class="btn-ghost" onclick="markAllPresent()">Svi prisutni</button>
+        </div>
+        <div id="attendanceList"></div>
+      </section>
+
+      <!-- TAB: UPLATE -->
+      <section id="tab-uplate" class="panel hidden">
+        <div class="toolbar">
+          <input id="payMonth" type="month" value="2026-12" onchange="renderPayments()" />
+          <select id="payFilter" onchange="renderPayments()">
+            <option value="all">Svi</option>
+            <option value="paid">Plaćeno</option>
+            <option value="unpaid">Neplaćeno</option>
+          </select>
+        </div>
+        <div id="paymentsList"></div>
+      </section>
+
+      <!-- TAB: IZVOZ / PODACI -->
+      <section id="tab-podaci" class="panel hidden">
+        <h3 style="margin-top:0;color:var(--blue-dark);">Izvoz i rezervna kopija</h3>
+        <p style="font-size:13px;color:var(--muted);">
+          Podaci se čuvaju u ovom pregledaču (<em>localStorage</em>). Preporuka je da posle svakog treninga ili naplate uradiš CSV izvoz i sačuvaš u Google Drive / Sheets.
+        </p>
+        <div class="toolbar">
+          <button class="btn-primary" onclick="exportCSV('deca')">Izvezi Deca.csv</button>
+          <button class="btn-primary" onclick="exportCSV('prisustvo')">Izvezi Prisustvo.csv</button>
+          <button class="btn-primary" onclick="exportCSV('uplate')">Izvezi Uplate.csv</button>
+        </div>
+        <button class="btn-red" onclick="resetDemoData()">Resetuj na početne podatke (21 dete)</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button id="nav-deca" class="active" onclick="switchTab('deca')"><span>👶</span><span>Deca</span></button>
+      <button id="nav-prisustvo" onclick="switchTab('prisustvo')"><span>✅</span><span>Prisustvo</span></button>
+      <button id="nav-uplate" onclick="switchTab('uplate')"><span>💳</span><span>Uplate</span></button>
+      <button id="nav-podaci" onclick="switchTab('podaci')"><span>📁</span><span>CSV / Backup</span></button>
+    </nav>
+  </div>
+
+  <script>
+    const PIN_CODE = "1964";
+    const STORAGE_KEY = "sru_goc_merkur_v1";
+    let currentUser = "Admin";
+
+    const DEFAULT_DATA = {
+      deca: [{"id": "D01", "ime_prezime": "Jovan Knezevic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D02", "ime_prezime": "David Babic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D03", "ime_prezime": "Aleksa Babic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D04", "ime_prezime": "Ignjat Vlajkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D05", "ime_prezime": "Konstantin Pavlovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D06", "ime_prezime": "Andrija Djurovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D07", "ime_prezime": "Vukasin Perkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D08", "ime_prezime": "Vukasin Radovanovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D09", "ime_prezime": "Mihajlo Radovanovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D10", "ime_prezime": "Bogdan Radovanovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D11", "ime_prezime": "Veljko Vlajkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D12", "ime_prezime": "Danilo Markovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D13", "ime_prezime": "Vojin Ceperkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D14", "ime_prezime": "Mihajlo Bojkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D15", "ime_prezime": "Petar Vlajkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D16", "ime_prezime": "Bogdan Rakezic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D17", "ime_prezime": "Dusko Vukasinovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D18", "ime_prezime": "Andrija Mijatovic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D19", "ime_prezime": "Lazar Gasic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D20", "ime_prezime": "Vuk Aleksic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}, {"id": "D21", "ime_prezime": "Ivan Delevic", "kontakt_roditelja": "", "mesecna_clanarina": 2000, "aktivan": "DA"}],
+      prisustvo: [{"id": "P01", "datum": "2026-12-24", "dete_id": "D01", "ime_prezime": "Jovan Knezevic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P02", "datum": "2026-12-24", "dete_id": "D02", "ime_prezime": "David Babic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P03", "datum": "2026-12-24", "dete_id": "D03", "ime_prezime": "Aleksa Babic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P04", "datum": "2026-12-24", "dete_id": "D04", "ime_prezime": "Ignjat Vlajkovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P05", "datum": "2026-12-24", "dete_id": "D05", "ime_prezime": "Konstantin Pavlovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P06", "datum": "2026-12-24", "dete_id": "D06", "ime_prezime": "Andrija Djurovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P07", "datum": "2026-12-24", "dete_id": "D07", "ime_prezime": "Vukasin Perkovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P08", "datum": "2026-12-24", "dete_id": "D08", "ime_prezime": "Vukasin Radovanovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P09", "datum": "2026-12-24", "dete_id": "D09", "ime_prezime": "Mihajlo Radovanovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P10", "datum": "2026-12-24", "dete_id": "D10", "ime_prezime": "Bogdan Radovanovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P11", "datum": "2026-12-24", "dete_id": "D11", "ime_prezime": "Veljko Vlajkovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P12", "datum": "2026-12-24", "dete_id": "D12", "ime_prezime": "Danilo Markovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P13", "datum": "2026-12-24", "dete_id": "D13", "ime_prezime": "Vojin Ceperkovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P14", "datum": "2026-12-24", "dete_id": "D14", "ime_prezime": "Mihajlo Bojkovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P15", "datum": "2026-12-24", "dete_id": "D15", "ime_prezime": "Petar Vlajkovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P16", "datum": "2026-12-24", "dete_id": "D16", "ime_prezime": "Bogdan Rakezic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P17", "datum": "2026-12-24", "dete_id": "D17", "ime_prezime": "Dusko Vukasinovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P18", "datum": "2026-12-24", "dete_id": "D18", "ime_prezime": "Andrija Mijatovic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P19", "datum": "2026-12-24", "dete_id": "D19", "ime_prezime": "Lazar Gasic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P20", "datum": "2026-12-24", "dete_id": "D20", "ime_prezime": "Vuk Aleksic", "status": "Prisutan", "uneo_trener": ""}, {"id": "P21", "datum": "2026-12-24", "dete_id": "D21", "ime_prezime": "Ivan Delevic", "status": "Prisutan", "uneo_trener": ""}],
+      uplate: [{"id": "U01", "dete_id": "D01", "ime_prezime": "Jovan Knezevic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U02", "dete_id": "D02", "ime_prezime": "David Babic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U03", "dete_id": "D03", "ime_prezime": "Aleksa Babic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U04", "dete_id": "D04", "ime_prezime": "Ignjat Vlajkovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U05", "dete_id": "D05", "ime_prezime": "Konstantin Pavlovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U06", "dete_id": "D06", "ime_prezime": "Andrija Djurovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U07", "dete_id": "D07", "ime_prezime": "Vukasin Perkovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U08", "dete_id": "D08", "ime_prezime": "Vukasin Radovanovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U09", "dete_id": "D09", "ime_prezime": "Mihajlo Radovanovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U10", "dete_id": "D10", "ime_prezime": "Bogdan Radovanovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U11", "dete_id": "D11", "ime_prezime": "Veljko Vlajkovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U12", "dete_id": "D12", "ime_prezime": "Danilo Markovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U13", "dete_id": "D13", "ime_prezime": "Vojin Ceperkovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U14", "dete_id": "D14", "ime_prezime": "Mihajlo Bojkovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U15", "dete_id": "D15", "ime_prezime": "Petar Vlajkovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U16", "dete_id": "D16", "ime_prezime": "Bogdan Rakezic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U17", "dete_id": "D17", "ime_prezime": "Dusko Vukasinovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U18", "dete_id": "D18", "ime_prezime": "Andrija Mijatovic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U19", "dete_id": "D19", "ime_prezime": "Lazar Gasic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U20", "dete_id": "D20", "ime_prezime": "Vuk Aleksic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}, {"id": "U21", "dete_id": "D21", "ime_prezime": "Ivan Delevic", "mesec": "2026-12", "iznos": 2000, "datum_uplate": "", "nacin": "", "evidentirao": ""}]
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return JSON.parse(raw);
+      } catch (e) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let DB = loadData();
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+      updateStats();
+    }
+
+    function unlockApp() {
+      const role = document.getElementById("userRole").value;
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== PIN_CODE) {
+        document.getElementById("lockErr").textContent = "Pogrešan PIN. Pokušaj 1964.";
+        return;
+      }
+      currentUser = role;
+      document.getElementById("lockErr").textContent = "";
+      document.getElementById("roleLabel").textContent = "Uloga: " + currentUser;
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      renderAll();
+    }
+
+    function lockApp() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    function switchTab(tab) {
+      ["deca", "prisustvo", "uplate", "podaci"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+
+    function updateStats() {
+      const activeKids = DB.deca.filter(d => d.aktivan === "DA").length;
+      const dateVal = document.getElementById("attDate").value;
+      const presentCount = DB.prisustvo.filter(p => p.datum === dateVal && p.status === "Prisutan").length;
+      const monthVal = document.getElementById("payMonth").value;
+      const paidSum = DB.uplate
+        .filter(u => u.mesec === monthVal && u.datum_uplate)
+        .reduce((acc, u) => acc + Number(u.iznos || 0), 0);
+
+      document.getElementById("statKids").textContent = activeKids;
+      document.getElementById("statPresent").textContent = presentCount;
+      document.getElementById("statPaid").textContent = paidSum.toLocaleString("sr-RS");
+    }
+
+    function renderKids() {
+      const q = (document.getElementById("searchKids").value || "").toLowerCase();
+      const list = document.getElementById("kidsList");
+      const filtered = DB.deca.filter(d =>
+        d.ime_prezime.toLowerCase().includes(q) || d.id.toLowerCase().includes(q)
+      );
+      list.innerHTML = filtered.map(d => `
+        <div class="row-card">
+          <div class="row-main">
+            <strong>${d.id} • ${d.ime_prezime}</strong>
+            <span style="font-size:12px;color:var(--muted);">Kontakt: ${d.kontakt_roditelja || "nije unet"} • Članarina: ${d.mesecna_clanarina} RSD</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="badge ${d.aktivan === "DA" ? "b-ok" : "b-bad"}">${d.aktivan === "DA" ? "Aktivan" : "Neaktivan"}</span>
+            <button class="btn-ghost" style="padding:6px 10px;font-size:12px;" onclick="editContact('${d.id}')">Kontakt</button>
+          </div>
+        </div>
+      `).join("") || "<p>Nema rezultata.</p>";
+    }
+
+    function editContact(id) {
+      const kid = DB.deca.find(d => d.id === id);
+      if (!kid) return;
+      const next = prompt("Telefon roditelja za " + kid.ime_prezime + ":", kid.kontakt_roditelja || "");
+      if (next === null) return;
+      kid.kontakt_roditelja = next.trim();
+      saveData();
+      renderKids();
+    }
+
+    function addKidPrompt() {
+      if (currentUser !== "Admin") {
+        alert("Samo Admin može da dodaje novu decu.");
+        return;
+      }
+      const name = prompt("Ime i prezime novog deteta:");
+      if (!name || !name.trim()) return;
+      const nextNum = DB.deca.length + 1;
+      const id = "D" + String(nextNum).padStart(2, "0");
+      DB.deca.push({ id, ime_prezime: name.trim(), kontakt_roditelja: "", mesecna_clanarina: 2000, aktivan: "DA" });
+      DB.uplate.push({ id: "U" + String(DB.uplate.length + 1).padStart(3, "0"), dete_id: id, ime_prezime: name.trim(), mesec: "2026-12", iznos: 2000, datum_uplate: "", nacin: "", evidentirao: "" });
+      saveData();
+      renderAll();
+    }
+
+    function getAttendance(kidId, dateVal) {
+      return DB.prisustvo.find(p => p.dete_id === kidId && p.datum === dateVal);
+    }
+
+    function setAttendance(kidId, status) {
+      const dateVal = document.getElementById("attDate").value;
+      const kid = DB.deca.find(d => d.id === kidId);
+      let rec = getAttendance(kidId, dateVal);
+      if (!rec) {
+        rec = {
+          id: "P" + String(DB.prisustvo.length + 1).padStart(3, "0"),
+          datum: dateVal,
+          dete_id: kidId,
+          ime_prezime: kid ? kid.ime_prezime : kidId,
+          status,
+          uneo_trener: currentUser
+        };
+        DB.prisustvo.push(rec);
+      } else {
+        rec.status = status;
+        rec.uneo_trener = currentUser;
+      }
+      saveData();
+      renderAttendance();
+    }
+
+    function markAllPresent() {
+      DB.deca.filter(d => d.aktivan === "DA").forEach(d => setAttendance(d.id, "Prisutan"));
+    }
+
+    function renderAttendance() {
+      const dateVal = document.getElementById("attDate").value;
+      const list = document.getElementById("attendanceList");
+      list.innerHTML = DB.deca.filter(d => d.aktivan === "DA").map(d => {
+        const rec = getAttendance(d.id, dateVal);
+        const st = rec ? rec.status : "";
+        return `
+          <div class="row-card">
+            <div class="row-main">
+              <strong>${d.id} • ${d.ime_prezime}</strong>
+              <span style="font-size:12px;color:var(--muted);">Uneо: ${rec && rec.uneo_trener ? rec.uneo_trener : "—"}</span>
+            </div>
+            <div class="status-group">
+              <button class="status-btn ${st === "Prisutan" ? "active-ok" : ""}" onclick="setAttendance('${d.id}','Prisutan')">Prisutan</button>
+              <button class="status-btn ${st === "Odsutan" ? "active-bad" : ""}" onclick="setAttendance('${d.id}','Odsutan')">Odsutan</button>
+              <button class="status-btn ${st === "Opravdano" ? "active-warn" : ""}" onclick="setAttendance('${d.id}','Opravdano')">Opravdano</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateStats();
+    }
+
+    function getPayment(kidId, monthVal) {
+      return DB.uplate.find(u => u.dete_id === kidId && u.mesec === monthVal);
+    }
+
+    function togglePayment(kidId, nacin) {
+      const monthVal = document.getElementById("payMonth").value;
+      const kid = DB.deca.find(d => d.id === kidId);
+      let pay = getPayment(kidId, monthVal);
+      if (!pay) {
+        pay = {
+          id: "U" + String(DB.uplate.length + 1).padStart(3, "0"),
+          dete_id: kidId,
+          ime_prezime: kid ? kid.ime_prezime : kidId,
+          mesec: monthVal,
+          iznos: 2000,
+          datum_uplate: new Date().toISOString().slice(0, 10),
+          nacin,
+          evidentirao: currentUser
+        };
+        DB.uplate.push(pay);
+      } else if (pay.datum_uplate && pay.nacin === nacin) {
+        if (currentUser !== "Admin") {
+          alert("Samo Admin može da poništi već evidentiranu uplatu.");
+          return;
+        }
+        pay.datum_uplate = "";
+        pay.nacin = "";
+        pay.evidentirao = "";
+      } else {
+        pay.datum_uplate = new Date().toISOString().slice(0, 10);
+        pay.nacin = nacin;
+        pay.evidentirao = currentUser;
+      }
+      saveData();
+      renderPayments();
+    }
+
+    function renderPayments() {
+      const monthVal = document.getElementById("payMonth").value;
+      const filter = document.getElementById("payFilter").value;
+      const list = document.getElementById("paymentsList");
+
+      const rows = DB.deca.filter(d => d.aktivan === "DA").map(d => {
+        const pay = getPayment(d.id, monthVal);
+        const isPaid = Boolean(pay && pay.datum_uplate);
+        return { d, pay, isPaid };
+      }).filter(x => {
+        if (filter === "paid") return x.isPaid;
+        if (filter === "unpaid") return !x.isPaid;
+        return true;
+      });
+
+      list.innerHTML = rows.map(({ d, pay, isPaid }) => `
+        <div class="row-card">
+          <div class="row-main">
+            <strong>${d.id} • ${d.ime_prezime}</strong>
+            <span style="font-size:12px;color:var(--muted);">
+              ${isPaid ? `Uplaćeno 2.000 RSD (${pay.nacin}, ${pay.datum_uplate}, ${pay.evidentirao})` : "Nije uplaćeno (dug: 2.000 RSD)"}
+            </span>
+          </div>
+          <div class="status-group">
+            <span class="badge ${isPaid ? "b-ok" : "b-bad"}">${isPaid ? "Plaćeno" : "Duguje"}</span>
+            <button class="status-btn ${isPaid && pay.nacin === "Keš" ? "active-ok" : ""}" onclick="togglePayment('${d.id}','Keš')">Keš</button>
+            <button class="status-btn ${isPaid && pay.nacin === "Račun" ? "active-ok" : ""}" onclick="togglePayment('${d.id}','Račun')">Račun</button>
+          </div>
+        </div>
+      `).join("") || "<p>Nema stavki za izabrani filter.</p>";
+      updateStats();
+    }
+
+    function exportCSV(key) {
+      const rows = DB[key] || [];
+      if (!rows.length) return;
+      const headers = Object.keys(rows[0]);
+      const csv = [
+        headers.join(","),
+        ...rows.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SRU_Goc_Merkur_${key}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetDemoData() {
+      if (currentUser !== "Admin") {
+        alert("Samo Admin može da resetuje podatke.");
+        return;
+      }
+      if (!confirm("Vratiti sve podatke na početno stanje (21 dete)?")) return;
+      DB = structuredClone(DEFAULT_DATA);
+      saveData();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderKids();
+      renderAttendance();
+      renderPayments();
+      updateStats();
+    }
+  </script>
+</body>
+</html>
