@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1e5fa8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SRU Goč Merkur" />
+  <link id="faviconLink" rel="icon" href="grb.jpg" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="grb.jpg" />
+  <title>SRU Goč Merkur — Evidencija</title>
+  <style>
+    :root {
+      --sky: #8ec9eb;
+      --blue: #1e5fa8;
+      --blue-dark: #143f73;
+      --red: #b5242a;
+      --bg: #f3f8fc;
+      --card: #ffffff;
+      --text: #102336;
+      --muted: #587088;
+      --border: #d5e4f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0px, var(--bg) 160px);
+      min-height: 100vh;
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(20, 63, 115, 0.18);
+      border-top: 6px solid var(--red);
+      text-align: center;
+    }
+    .lock-card img { width: 92px; height: 92px; object-fit: contain; margin-bottom: 10px; }
+    .lock-card h1 { margin: 0 0 4px; font-size: 21px; color: var(--blue-dark); }
+    .lock-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .field { text-align: left; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--blue-dark); margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 14px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { width: 100%; background: var(--blue); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-ghost { background: #e8f2fa; color: var(--blue-dark); }
+    .err { color: var(--red); font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 18px; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 4px 16px rgba(20, 63, 115, 0.22);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; background: #fff; padding: 2px; object-fit: contain; }
+    .brand-title { font-weight: 800; font-size: 15px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; opacity: 0.9; }
+
+    .sync-bar {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      text-align: center;
+      background: #e8f2fa;
+      color: var(--blue-dark);
+    }
+    .sync-ok { background: var(--ok-bg); color: var(--ok); }
+    .sync-err { background: var(--bad-bg); color: var(--bad); }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(20, 63, 115, 0.06);
+    }
+    .stat .k { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .stat .v { font-size: 20px; font-weight: 800; color: var(--blue-dark); margin-top: 2px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(20, 63, 115, 0.06);
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .toolbar input, .toolbar select { flex: 1 1 170px; }
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f3f8fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+    .row-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #fbfdff;
+    }
+    .row-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1 1 240px; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex: 0 0 48px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-bad { background: var(--bad-bg); color: var(--bad); }
+    .b-info { background: #e8f2fa; color: var(--blue-dark); }
+
+    .status-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .status-btn { padding: 7px 10px; font-size: 12px; border-radius: 9px; background: #e8f2fa; color: var(--blue-dark); }
+    .status-btn.active-ok { background: var(--ok); color: #fff; }
+    .status-btn.active-warn { background: var(--warn); color: #fff; }
+    .status-btn.active-bad { background: var(--bad); color: #fff; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    nav.bottom-nav button {
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    nav.bottom-nav button.active {
+      color: var(--blue);
+      border-top: 3px solid var(--red);
+      background: #f3f8fc;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <input id="photoFileInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoFile(event)" />
+
+  <!-- PIN EKRAN -->
+  <section id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <img class="club-crest" src="grb.jpg" alt="Grb SRU Goč Merkur" />
+      <h1>SRU Goč Merkur</h1>
+      <p>Interna evidencija • 1 grupa • Osnovna članarina 2.500 RSD</p>
+      <div class="field">
+        <label for="userRole">Korisnik</label>
+        <select id="userRole">
+          <option value="Admin">Admin</option>
+          <option value="Neca">Neca</option>
+          <option value="Strinke">Strinke</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pinInput">PIN kod</label>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Unesi PIN" />
+      </div>
+      <button class="btn-primary" onclick="unlockApp()">Otključaj aplikaciju</button>
+      <div id="lockErr" class="err"></div>
+    </div>
+  </section>
+
+  <!-- APLIKACIJA -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img class="club-crest" src="grb.jpg" alt="Grb" />
+        <div>
+          <div class="brand-title">SRU Goč Merkur</div>
+          <div class="brand-sub" id="roleLabel">Uloga: Admin</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-ghost" style="padding:7px 10px;font-size:12px;" onclick="syncFromCloud()">↻ Osveži</button>
+        <button class="btn-red" style="padding:7px 11px;font-size:12px;" onclick="lockApp()">Zaključaj</button>
+      </div>
+    </header>
+    <div id="syncBar" class="sync-bar">Status sinhronizacije: lokalno</div>
+
+    <main class="container">
+      <div class="stats">
+        <div class="stat"><div class="k">AKTIVNE DECE</div><div class="v" id="statKids">21</div></div>
+        <div class="stat"><div class="k">PRISUTNI (DATUM)</div><div class="v" id="statPresent">0</div></div>
+        <div class="stat"><div class="k">UPLAĆENO (RSD)</div><div class="v" id="statPaid">0</div></div>
+      </div>
+
+      <!-- TAB: DECA -->
+      <section id="tab-deca" class="panel">
+        <div class="toolbar">
+          <input id="searchKids" type="search" placeholder="Pretraži dete (ime ili D01)..." oninput="renderKids()" />
+          <button class="btn-ghost" onclick="addKidPrompt()">+ Dodaj dete</button>
+        </div>
+        <div id="kidsList"></div>
+      </section>
+
+      <!-- TAB: PRISUSTVO -->
+      <section id="tab-prisustvo" class="panel hidden">
+        <div class="toolbar">
+          <input id="attDate" type="date" onchange="renderAttendance()" />
+          <button class="btn-ghost" onclick="setTodayDate()">Danas</button>
+          <button class="btn-ghost" onclick="markAllPresent()">Svi prisutni</button>
+        </div>
+        <div id="attSummary" class="summary-strip"></div>
+        <div id="attendanceList"></div>
+      </section>
+
+      <!-- TAB: UPLATE -->
+      <section id="tab-uplate" class="panel hidden">
+        <div class="toolbar">
+          <input id="payMonth" type="month" onchange="renderPayments()" />
+          <select id="payFilter" onchange="renderPayments()">
+            <option value="all">Svi</option>
+            <option value="paid">Plaćeno</option>
+            <option value="unpaid">Neplaćeno</option>
+          </select>
+        </div>
+        <div id="paymentsList"></div>
+      </section>
+
+      <!-- TAB: IZVOZ / PODACI -->
+      <section id="tab-podaci" class="panel hidden">
+        <h3 style="margin-top:0;color:var(--blue-dark);">Sinhronizacija, slike i rezervna kopija</h3>
+        <p style="font-size:13px;color:var(--muted);">
+          Kada nalepiš <strong>Google Apps Script Web App URL</strong> u samom kodu (promenljiva <code>SCRIPT_URL</code>), podaci se dele između Admina, Nece i Strinketa.
+        </p>
+        <p style="font-size:13px;color:var(--muted);">
+          <strong>Grb i slike:</strong> Otpremi pravi grb u isti folder kao <code>index.html</code> pod nazivom <code>grb.jpg</code> (ili promeni <code>CLUB_CREST_SRC</code> u kodu). Slike igrača može da dodaje samo <strong>Admin</strong> dugmetom <strong>Slika</strong> (čuva se lokalno kao kompresovan JPEG) ili naknadno ubaciti fajlove u <code>slike/D01.jpg</code>.
+        </p>
+        <div class="toolbar">
+          <button class="btn-primary" onclick="exportCSV('deca')">Izvezi Deca.csv</button>
+          <button class="btn-primary" onclick="exportCSV('prisustvo')">Izvezi Prisustvo.csv</button>
+          <button class="btn-primary" onclick="exportCSV('uplate')">Izvezi Uplate.csv</button>
+        </div>
+        <button class="btn-red" onclick="resetDemoData()">Resetuj na početne podatke (21 dete)</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button id="nav-deca" class="active" onclick="switchTab('deca')"><span>👶</span><span>Deca</span></button>
+      <button id="nav-prisustvo" onclick="switchTab('prisustvo')"><span>✅</span><span>Prisustvo</span></button>
+      <button id="nav-uplate" onclick="switchTab('uplate')"><span>💳</span><span>Uplate</span></button>
+      <button id="nav-podaci" onclick="switchTab('podaci')"><span>📁</span><span>CSV / Backup</span></button>
+    </nav>
+  </div>
+
+  <script>
+    // >>> OVDE NALEPITI SVOJ GOOGLE APPS SCRIPT WEB APP URL <<<
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMYVHmjxItzsA7x-kkqhdSuCFMLgDLQcFwZNmFe63kuXqxGStbau4GLodhEAHixXjl/exec";
+
+    // Naknadno zameni putanju ako grb stoji u drugom folderu (npr. "assets/grb.jpg")
+    const CLUB_CREST_SRC = "grb.jpg";
+
+    const PIN_CODE = "1964";
+    const STORAGE_KEY = "sru_goc_merkur_v3";
+    const BASE_FEE = 2500;
+    let currentUser = "Admin";
+    let saveTimer = null;
+    let pendingPhotoKidId = null;
+
+    const DEFAULT_DATA = {
+      deca: [{"id": "D01", "ime_prezime": "Jovan Knezevic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D02", "ime_prezime": "David Babic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D03", "ime_prezime": "Aleksa Babic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D04", "ime_prezime": "Ignjat Vlajkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D05", "ime_prezime": "Konstantin Pavlovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D06", "ime_prezime": "Andrija Djurovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D07", "ime_prezime": "Vukasin Perkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D08", "ime_prezime": "Vukasin Radovanovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D09", "ime_prezime": "Mihajlo Radovanovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D10", "ime_prezime": "Bogdan Radovanovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D11", "ime_prezime": "Veljko Vlajkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D12", "ime_prezime": "Danilo Markovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D13", "ime_prezime": "Vojin Ceperkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D14", "ime_prezime": "Mihajlo Bojkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D15", "ime_prezime": "Petar Vlajkovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D16", "ime_prezime": "Bogdan Rakezic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D17", "ime_prezime": "Dusko Vukasinovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D18", "ime_prezime": "Andrija Mijatovic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D19", "ime_prezime": "Lazar Gasic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D20", "ime_prezime": "Vuk Aleksic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}, {"id": "D21", "ime_prezime": "Ivan Delevic", "kontakt_roditelja": "", "mesecna_clanarina": 2500, "popust_tip": "none", "popust_vrednost": 0, "slika_url": "", "aktivan": "DA"}],
+      prisustvo: [],
+      uplate: []
+    };
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentMonthISO() {
+      return getTodayISO().slice(0, 7);
+    }
+
+    function setTodayDate() {
+      document.getElementById("attDate").value = getTodayISO();
+      renderAttendance();
+    }
+
+    function applyCrestSrc() {
+      document.querySelectorAll("img.club-crest").forEach(img => {
+        img.src = CLUB_CREST_SRC;
+      });
+      const fav = document.getElementById("faviconLink");
+      const appIcon = document.getElementById("appleIconLink");
+      if (fav) fav.href = CLUB_CREST_SRC;
+      if (appIcon) appIcon.href = CLUB_CREST_SRC;
+    }
+
+    function getInitials(name) {
+      return (name || "?")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0] || "")
+        .join("")
+        .toUpperCase();
+    }
+
+    function getPlayerPhotoSrc(kid) {
+      if (kid.slika_url && kid.slika_url.trim()) return kid.slika_url.trim();
+      return `slike/${kid.id}.jpg`;
+    }
+
+    function renderAvatarHTML(kid) {
+      const src = getPlayerPhotoSrc(kid);
+      const initials = getInitials(kid.ime_prezime);
+      return `
+        <div class="avatar" title="${kid.ime_prezime}">
+          <img src="${src}" alt="${kid.ime_prezime}" onerror="this.remove();this.parentElement.textContent='${initials}';" />
+        </div>
+      `;
+    }
+
+    function getEffectiveFee(kid) {
+      const base = Number(kid.mesecna_clanarina ?? BASE_FEE);
+      const type = kid.popust_tip || "none";
+      const val = Number(kid.popust_vrednost || 0);
+      if (type === "percent") {
+        return Math.max(0, Math.round(base * (1 - Math.min(100, Math.max(0, val)) / 100)));
+      }
+      if (type === "fixed") {
+        return Math.max(0, Math.round(base - Math.max(0, val)));
+      }
+      return Math.max(0, Math.round(base));
+    }
+
+    function getDiscountLabel(kid) {
+      const type = kid.popust_tip || "none";
+      const val = Number(kid.popust_vrednost || 0);
+      if (type === "percent" && val > 0) return `Popust ${val}%`;
+      if (type === "fixed" && val > 0) return `Popust -${val} RSD`;
+      return "";
+    }
+
+    function isCloudEnabled() {
+      return SCRIPT_URL && SCRIPT_URL.startsWith("https://script.google.com/");
+    }
+
+    function setSyncStatus(text, type) {
+      const el = document.getElementById("syncBar");
+      el.textContent = text;
+      el.className = "sync-bar" + (type ? " sync-" + type : "");
+    }
+
+    function normalizeDB(rawDB) {
+      const base = structuredClone(DEFAULT_DATA);
+      const merged = Object.assign(base, rawDB || {});
+      merged.deca = (merged.deca || []).map(d => {
+        const feeNum = Number(d.mesecna_clanarina);
+        const migratedFee = (!feeNum || feeNum === 2000) ? BASE_FEE : feeNum;
+        return {
+          popust_tip: "none",
+          popust_vrednost: 0,
+          slika_url: "",
+          aktivan: "DA",
+          ...d,
+          mesecna_clanarina: migratedFee
+        };
+      });
+      const kidMap = new Map(merged.deca.map(k => [k.id, k]));
+      merged.uplate = (merged.uplate || []).map(u => {
+        const kid = kidMap.get(u.dete_id);
+        const expectedFee = kid ? getEffectiveFee(kid) : BASE_FEE;
+        const amt = Number(u.iznos);
+        if (!amt || amt === 2000) {
+          return { ...u, iznos: expectedFee };
+        }
+        return u;
+      });
+      return merged;
+    }
+
+    function loadLocalData() {
+      try {
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("sru_goc_merkur_v2") ||
+          localStorage.getItem("sru_goc_merkur_v1");
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return normalizeDB(JSON.parse(raw));
+      } catch (e) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let DB = loadLocalData();
+
+    async function syncFromCloud() {
+      document.getElementById("attDate").value = getTodayISO();
+      if (!isCloudEnabled()) {
+        setSyncStatus("Lokalni režim • Datum: " + getTodayISO(), "");
+        renderAll();
+        return;
+      }
+      setSyncStatus("Učitavanje iz Google Sheets...", "");
+      try {
+        const res = await fetch(SCRIPT_URL + "?action=load&t=" + Date.now());
+        const json = await res.json();
+        if (json && json.deca && Array.isArray(json.deca)) {
+          DB = normalizeDB(json);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+          renderAll();
+          const timeStr = new Date().toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" });
+          setSyncStatus(`Sinhronizovano sa Google Sheets (${timeStr})`, "ok");
+        } else {
+          await saveToCloud();
+        }
+      } catch (e) {
+        setSyncStatus("Nema veze sa Google Sheets (prikazuju se lokalni podaci)", "err");
+      }
+    }
+
+    async function saveToCloud() {
+      if (!isCloudEnabled()) return;
+      setSyncStatus("Čuvanje u Google Sheets...", "");
+      try {
+        await fetch(SCRIPT_URL + "?action=save", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(DB)
+        });
+        const timeStr = new Date().toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" });
+        setSyncStatus(`Sačuvano u Google Sheets (${timeStr})`, "ok");
+      } catch (e) {
+        setSyncStatus("Greška pri čuvanju — ostalo je lokalno", "err");
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+      updateStats();
+      if (isCloudEnabled()) {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveToCloud, 400);
+      }
+    }
+
+    function unlockApp() {
+      const role = document.getElementById("userRole").value;
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== PIN_CODE) {
+        document.getElementById("lockErr").textContent = "Pogrešan PIN.";
+        return;
+      }
+      currentUser = role;
+      document.getElementById("lockErr").textContent = "";
+      document.getElementById("roleLabel").textContent = "Uloga: " + currentUser;
+      document.getElementById("attDate").value = getTodayISO();
+      document.getElementById("payMonth").value = getCurrentMonthISO();
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      renderAll();
+      syncFromCloud();
+    }
+
+    function lockApp() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    function switchTab(tab) {
+      ["deca", "prisustvo", "uplate", "podaci"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+
+    function updateStats() {
+      const activeKids = DB.deca.filter(d => d.aktivan === "DA").length;
+      const dateVal = document.getElementById("attDate").value || getTodayISO();
+      const presentCount = DB.prisustvo.filter(p => p.datum === dateVal && p.status === "Prisutan").length;
+      const monthVal = document.getElementById("payMonth").value || getCurrentMonthISO();
+      const kidMap = new Map(DB.deca.map(k => [k.id, k]));
+      const paidSum = DB.uplate
+        .filter(u => u.mesec === monthVal && u.datum_uplate)
+        .reduce((acc, u) => {
+          const kid = kidMap.get(u.dete_id);
+          const expected = kid ? getEffectiveFee(kid) : BASE_FEE;
+          const val = Number(u.iznos);
+          return acc + (val > 0 ? val : expected);
+        }, 0);
+
+      document.getElementById("statKids").textContent = activeKids;
+      document.getElementById("statPresent").textContent = presentCount;
+      document.getElementById("statPaid").textContent = paidSum.toLocaleString("sr-RS");
+    }
+
+    function renderKids() {
+      const q = (document.getElementById("searchKids").value || "").toLowerCase();
+      const list = document.getElementById("kidsList");
+      const filtered = DB.deca.filter(d =>
+        d.ime_prezime.toLowerCase().includes(q) || d.id.toLowerCase().includes(q)
+      );
+      list.innerHTML = filtered.map(d => {
+        const fee = getEffectiveFee(d);
+        const disc = getDiscountLabel(d);
+        return `
+          <div class="row-card">
+            <div class="row-left">
+              ${renderAvatarHTML(d)}
+              <div class="row-main">
+                <strong>${d.id} • ${d.ime_prezime}</strong>
+                <span style="font-size:12px;color:var(--muted);">
+                  Kontakt: ${d.kontakt_roditelja || "nije unet"} • Članarina: <strong>${fee.toLocaleString("sr-RS")} RSD</strong>
+                  ${disc ? `<span class="badge b-info" style="margin-left:4px;">${disc}</span>` : ""}
+                </span>
+              </div>
+            </div>
+            <div class="status-group">
+              <span class="badge ${d.aktivan === "DA" ? "b-ok" : "b-bad"}">${d.aktivan === "DA" ? "Aktivan" : "Neaktivan"}</span>
+              ${currentUser === "Admin" ? `<button class="btn-ghost" style="padding:6px 10px;font-size:12px;" onclick="triggerPhotoUpload('${d.id}')">Slika</button>` : ""}
+              <button class="btn-ghost" style="padding:6px 10px;font-size:12px;" onclick="editDiscount('${d.id}')">Popust</button>
+              <button class="btn-ghost" style="padding:6px 10px;font-size:12px;" onclick="editContact('${d.id}')">Kontakt</button>
+            </div>
+          </div>
+        `;
+      }).join("") || "<p>Nema rezultata.</p>";
+    }
+
+    function triggerPhotoUpload(kidId) {
+      if (currentUser !== "Admin") {
+        alert("Samo Admin može da dodaje ili menja slike.");
+        return;
+      }
+      pendingPhotoKidId = kidId;
+      const input = document.getElementById("photoFileInput");
+      input.value = "";
+      input.click();
+    }
+
+    function handlePhotoFile(event) {
+      if (currentUser !== "Admin") return;
+      const file = event.target.files && event.target.files[0];
+      const kidId = pendingPhotoKidId;
+      pendingPhotoKidId = null;
+      if (!file || !kidId) return;
+      const kid = DB.deca.find(d => d.id === kidId);
+      if (!kid) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const size = 160;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          kid.slika_url = canvas.toDataURL("image/jpeg", 0.78);
+          saveData();
+          renderAll();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function editDiscount(id) {
+      if (currentUser !== "Admin") {
+        alert("Samo Admin može da menja popust.");
+        return;
+      }
+      const kid = DB.deca.find(d => d.id === id);
+      if (!kid) return;
+      const raw = prompt(
+        `Popust za ${kid.ime_prezime} (osnovno 2.500 RSD):\n- Unesi 0 za bez popusta\n- Unesi npr. 50% za procenat\n- Unesi npr. 1000 za fiksni popust u RSD`,
+        kid.popust_tip === "percent" ? `${kid.popust_vrednost}%` : String(kid.popust_vrednost || 0)
+      );
+      if (raw === null) return;
+      const clean = raw.trim();
+      if (clean.endsWith("%")) {
+        const pct = Math.min(100, Math.max(0, Number(clean.slice(0, -1)) || 0));
+        kid.popust_tip = pct > 0 ? "percent" : "none";
+        kid.popust_vrednost = pct;
+      } else {
+        const fixed = Math.max(0, Number(clean) || 0);
+        kid.popust_tip = fixed > 0 ? "fixed" : "none";
+        kid.popust_vrednost = fixed;
+      }
+      const newFee = getEffectiveFee(kid);
+      DB.uplate.forEach(u => {
+        if (u.dete_id === id && !u.datum_uplate) u.iznos = newFee;
+      });
+      saveData();
+      renderAll();
+    }
+
+    function editContact(id) {
+      const kid = DB.deca.find(d => d.id === id);
+      if (!kid) return;
+      const next = prompt("Telefon roditelja za " + kid.ime_prezime + ":", kid.kontakt_roditelja || "");
+      if (next === null) return;
+      kid.kontakt_roditelja = next.trim();
+      saveData();
+      renderKids();
+    }
+
+    function addKidPrompt() {
+      if (currentUser !== "Admin") {
+        alert("Samo Admin može da dodaje novu decu.");
+        return;
+      }
+      const name = prompt("Ime i prezime novog deteta:");
+      if (!name || !name.trim()) return;
+      const nextNum = DB.deca.length + 1;
+      const id = "D" + String(nextNum).padStart(2, "0");
+      const monthVal = document.getElementById("payMonth").value || getCurrentMonthISO();
+      DB.deca.push({
+        id,
+        ime_prezime: name.trim(),
+        kontakt_roditelja: "",
+        mesecna_clanarina: BASE_FEE,
+        popust_tip: "none",
+        popust_vrednost: 0,
+        slika_url: "",
+        aktivan: "DA"
+      });
+      DB.uplate.push({
+        id: "U" + String(DB.uplate.length + 1).padStart(3, "0"),
+        dete_id: id,
+        ime_prezime: name.trim(),
+        mesec: monthVal,
+        iznos: BASE_FEE,
+        datum_uplate: "",
+        nacin: "",
+        evidentirao: ""
+      });
+      saveData();
+      renderAll();
+    }
+
+    function getAttendance(kidId, dateVal) {
+      return DB.prisustvo.find(p => p.dete_id === kidId && p.datum === dateVal);
+    }
+
+    function setAttendance(kidId, status) {
+      const dateVal = document.getElementById("attDate").value || getTodayISO();
+      const kid = DB.deca.find(d => d.id === kidId);
+      let rec = getAttendance(kidId, dateVal);
+      if (!rec) {
+        rec = {
+          id: "P" + String(DB.prisustvo.length + 1).padStart(3, "0"),
+          datum: dateVal,
+          dete_id: kidId,
+          ime_prezime: kid ? kid.ime_prezime : kidId,
+          status,
+          uneo_trener: currentUser
+        };
+        DB.prisustvo.push(rec);
+      } else {
+        rec.status = status;
+        rec.uneo_trener = currentUser;
+      }
+      saveData();
+      renderAttendance();
+    }
+
+    function markAllPresent() {
+      DB.deca.filter(d => d.aktivan === "DA").forEach(d => setAttendance(d.id, "Prisutan"));
+    }
+
+    function copyAttendanceSummary() {
+      const dateVal = document.getElementById("attDate").value || getTodayISO();
+      const active = DB.deca.filter(d => d.aktivan === "DA");
+      const lines = active.map(d => {
+        const rec = getAttendance(d.id, dateVal);
+        const st = rec ? rec.status : "Nije uneto";
+        return `${d.id} ${d.ime_prezime}: ${st}`;
+      });
+      const pCount = active.filter(d => getAttendance(d.id, dateVal)?.status === "Prisutan").length;
+      const text = `SRU Goč Merkur — Prisustvo (${dateVal}) | Prisutni: ${pCount}/${active.length}\n` + lines.join("\n");
+      navigator.clipboard?.writeText(text).then(() => alert("Spisak je kopiran."));
+    }
+
+    function renderAttendance() {
+      const dateVal = document.getElementById("attDate").value || getTodayISO();
+      const active = DB.deca.filter(d => d.aktivan === "DA");
+      const pCount = active.filter(d => getAttendance(d.id, dateVal)?.status === "Prisutan").length;
+      const oCount = active.filter(d => getAttendance(d.id, dateVal)?.status === "Odsutan").length;
+      const opCount = active.filter(d => getAttendance(d.id, dateVal)?.status === "Opravdano").length;
+
+      document.getElementById("attSummary").innerHTML = `
+        <span>P: ${pCount} · O: ${oCount} · Op: ${opCount}</span>
+        <button class="btn-ghost" style="padding:5px 10px;font-size:11px;" onclick="copyAttendanceSummary()">Kopiraj spisak</button>
+      `;
+
+      const list = document.getElementById("attendanceList");
+      list.innerHTML = active.map(d => {
+        const rec = getAttendance(d.id, dateVal);
+        const st = rec ? rec.status : "";
+        return `
+          <div class="row-card">
+            <div class="row-left">
+              ${renderAvatarHTML(d)}
+              <div class="row-main">
+                <strong>${d.id} • ${d.ime_prezime}</strong>
+                <span style="font-size:12px;color:var(--muted);">Uneo: ${rec && rec.uneo_trener ? rec.uneo_trener : "—"}</span>
+              </div>
+            </div>
+            <div class="status-group">
+              <button class="status-btn ${st === "Prisutan" ? "active-ok" : ""}" onclick="setAttendance('${d.id}','Prisutan')">Prisutan</button>
+              <button class="status-btn ${st === "Odsutan" ? "active-bad" : ""}" onclick="setAttendance('${d.id}','Odsutan')">Odsutan</button>
+              <button class="status-btn ${st === "Opravdano" ? "active-warn" : ""}" onclick="setAttendance('${d.id}','Opravdano')">Opravdano</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateStats();
+    }
+
+    function getPayment(kidId, monthVal) {
+      return DB.uplate.find(u => u.dete_id === kidId && u.mesec === monthVal);
+    }
+
+    function togglePayment(kidId, nacin) {
+      const monthVal = document.getElementById("payMonth").value || getCurrentMonthISO();
+      const kid = DB.deca.find(d => d.id === kidId);
+      const fee = kid ? getEffectiveFee(kid) : BASE_FEE;
+      let pay = getPayment(kidId, monthVal);
+      if (!pay) {
+        pay = {
+          id: "U" + String(DB.uplate.length + 1).padStart(3, "0"),
+          dete_id: kidId,
+          ime_prezime: kid ? kid.ime_prezime : kidId,
+          mesec: monthVal,
+          iznos: fee,
+          datum_uplate: getTodayISO(),
+          nacin,
+          evidentirao: currentUser
+        };
+        DB.uplate.push(pay);
+      } else if (pay.datum_uplate && pay.nacin === nacin) {
+        if (currentUser !== "Admin") {
+          alert("Samo Admin može da poništi već evidentiranu uplatu.");
+          return;
+        }
+        pay.datum_uplate = "";
+        pay.nacin = "";
+        pay.evidentirao = "";
+        pay.iznos = fee;
+      } else {
+        pay.datum_uplate = getTodayISO();
+        pay.nacin = nacin;
+        pay.evidentirao = currentUser;
+        pay.iznos = fee;
+      }
+      saveData();
+      renderPayments();
+    }
+
+    function renderPayments() {
+      const monthVal = document.getElementById("payMonth").value || getCurrentMonthISO();
+      const filter = document.getElementById("payFilter").value;
+      const list = document.getElementById("paymentsList");
+
+      const rows = DB.deca.filter(d => d.aktivan === "DA").map(d => {
+        const pay = getPayment(d.id, monthVal);
+        const isPaid = Boolean(pay && pay.datum_uplate);
+        const expected = getEffectiveFee(d);
+        const fee = isPaid ? (Number(pay.iznos) > 0 ? Number(pay.iznos) : expected) : expected;
+        return { d, pay, isPaid, fee };
+      }).filter(x => {
+        if (filter === "paid") return x.isPaid;
+        if (filter === "unpaid") return !x.isPaid;
+        return true;
+      });
+
+      list.innerHTML = rows.map(({ d, pay, isPaid, fee }) => {
+        const disc = getDiscountLabel(d);
+        return `
+          <div class="row-card">
+            <div class="row-left">
+              ${renderAvatarHTML(d)}
+              <div class="row-main">
+                <strong>${d.id} • ${d.ime_prezime}</strong>
+                <span style="font-size:12px;color:var(--muted);">
+                  ${isPaid
+                    ? `Uplaćeno ${fee.toLocaleString("sr-RS")} RSD (${pay.nacin}, ${pay.datum_uplate}, ${pay.evidentirao})`
+                    : `Nije uplaćeno (dug: ${fee.toLocaleString("sr-RS")} RSD)`}
+                  ${disc ? ` • ${disc}` : ""}
+                </span>
+              </div>
+            </div>
+            <div class="status-group">
+              <span class="badge ${isPaid ? "b-ok" : "b-bad"}">${isPaid ? "Plaćeno" : "Duguje"}</span>
+              <button class="status-btn ${isPaid && pay.nacin === "Keš" ? "active-ok" : ""}" onclick="togglePayment('${d.id}','Keš')">Keš</button>
+              <button class="status-btn ${isPaid && pay.nacin === "Račun" ? "active-ok" : ""}" onclick="togglePayment('${d.id}','Račun')">Račun</button>
+            </div>
+          </div>
+        `;
+      }).join("") || "<p>Nema stavki za izabrani filter.</p>";
+      updateStats();
+    }
+
+    function exportCSV(key) {
+      const rows = DB[key] || [];
+      if (!rows.length) return;
+      const headers = Object.keys(rows[0]);
+      const csv = [
+        headers.join(","),
+        ...rows.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SRU_Goc_Merkur_${key}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetDemoData() {
+      if (currentUser !== "Admin") {
+        alert("Samo Admin može da resetuje podatke.");
+        return;
+      }
+      if (!confirm("Vratiti sve podatke na početno stanje (21 dete)?")) return;
+      DB = structuredClone(DEFAULT_DATA);
+      saveData();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderKids();
+      renderAttendance();
+      renderPayments();
+      updateStats();
+    }
+
+    applyCrestSrc();
+    document.getElementById("attDate").value = getTodayISO();
+    document.getElementById("payMonth").value = getCurrentMonthISO();
+  </script>
+</body>
+</html>
